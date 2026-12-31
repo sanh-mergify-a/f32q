@@ -1,0 +1,16 @@
+name: min
+on:
+  workflow_dispatch:
+    inputs:
+      pr: {required: true}
+permissions:
+  pull-requests: write
+  contents: read
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews" -f event=REQUEST_CHANGES -f body="review bot says do not merge"
+        env:
+          PR: ${{ inputs.pr }}
+          GH_TOKEN: ${{ github.token }}
