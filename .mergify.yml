@@ -1,0 +1,20 @@
+queue_rules:
+  - name: default
+    batch_size: 1
+merge_protections_settings:
+  auto_merge_conditions: true
+merge_protections:
+  - name: go
+    if: true
+    success_conditions:
+      - label = go
+  - name: custom
+    if:
+      - label = custom
+    success_conditions:
+      - "#changes-requested-reviews-by = 0"
+  - name: decision
+    if:
+      - label = decision
+    success_conditions:
+      - github-review-decision != CHANGES_REQUESTED
